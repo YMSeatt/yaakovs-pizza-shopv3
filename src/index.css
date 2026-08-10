@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Blink UI Theme CSS
+   REQUIRED for @blinkdotnew/ui components to render correctly.
+   BlinkUIProvider adds .theme-{name} + .dark/.light to <html>,
+   activating the matching CSS variable set below.
+   ───────────────────────────────────────────────────────────────────────────── */
+@import '@blinkdotnew/ui/styles';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Full viewport chain so AppShell / Sidebar h-full + flex-1 SidebarContent work */
+  html {
+    height: 100%;
+  }
+
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* ── App palette (unlayered, after utilities) ─────────────────────────────────
+   Overrides @blinkdotnew/ui theme colors. @layer base loses specificity to UI themes.
+   Dark mode uses :root.dark + .theme-*.dark to match BlinkUIProvider.
+   ⚠️ AGENT MUST REPLACE placeholder values with a custom palette.
+   ──────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Pizza Shop — Warm Tomato & Cream palette */
+  --background: 36 60% 97%;
+  --foreground: 15 25% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 15 25% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 15 25% 15%;
+  /* Deep Tomato Red */
+  --primary: 6 72% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 36 60% 93%;
+  --secondary-foreground: 15 25% 25%;
+  --muted: 36 40% 93%;
+  --muted-foreground: 15 15% 50%;
+  /* Gold accent */
+  --accent: 42 90% 52%;
+  --accent-foreground: 15 25% 15%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 36 30% 85%;
+  --input: 36 30% 88%;
+  --ring: 6 72% 40%;
+
+  --chart-1: 6 72% 40%;
+  --chart-2: 42 90% 52%;
+  --chart-3: 24 95% 53%;
+  --chart-4: 151 55% 35%;
+  --chart-5: 262 52% 47%;
+
+  --sidebar: 36 60% 93%;
+  --sidebar-foreground: 15 25% 15%;
+  --sidebar-primary: 6 72% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 42 90% 52%;
+  --sidebar-accent-foreground: 15 25% 15%;
+  --sidebar-border: 36 30% 85%;
+  --sidebar-ring: 6 72% 40%;
+
+  /* Fonts */
+  --font-sans: DM Sans, sans-serif;
+  --font-serif: Lora, serif;
+  --font-mono: IBM Plex Mono, monospace;
+
+  /* Shadows */
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+  --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 2px 4px -2px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 4px 6px -2px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 8px 10px -2px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+
+  /* Misc */
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  --radius: 0.5rem;
+}
+
+:root.dark,
+.theme-linear.dark,
+.theme-glass.dark,
+.theme-midnight.dark,
+.theme-minimal.dark {
+  /* ⚠️ AGENT MUST REPLACE: Dark mode colors - replace with your custom dark palette */
+  --background: 222.2222 47.3684% 11.1765%;
+  --foreground: 216 12.1951% 83.9216%;
+  --card: 217.2414 32.5843% 17.451%;
+  --card-foreground: 216 12.1951% 83.9216%;
+  --popover: 217.2414 32.5843% 17.451%;
+  --popover-foreground: 216 12.1951% 83.9216%;
+  /* ⚠️ PLACEHOLDER: Replace with your custom dark mode primary color */
+  --primary: 330 81% 75%;
+  --primary-foreground: 222.2222 47.3684% 11.1765%;
+  --secondary: 217.7778 23.0769% 22.9412%;
+  --secondary-foreground: 240 5.0279% 64.902%;
+  --muted: 217.2414 32.5843% 17.451%;
+  --muted-foreground: 220 8.9362% 46.0784%;
+  --accent: 216.9231 19.1176% 26.6667%;
+  --accent-foreground: 240 5.0279% 64.902%;
+  --destructive: 0 84.2365% 60.1961%;
+  --destructive-foreground: 222.2222 47.3684% 11.1765%;
+  --border: 215 13.7931% 34.1176%;
+  --input: 215 13.7931% 34.1176%;
+  --ring: 330 81% 75%;
+
+  /* ⚠️ PLACEHOLDER: Replace with your custom dark mode chart colors */
+  --chart-1: 348 83% 65%;
+  --chart-2: 24 95% 63%;
+  --chart-3: 47 96% 65%;
+  --chart-4: 151 55% 55%;
+  --chart-5: 262 52% 65%;
+
+  /* ⚠️ PLACEHOLDER: Replace with your custom dark mode sidebar colors */
+  --sidebar: 217.2414 32.5843% 17.451%;
+  --sidebar-foreground: 216 12.1951% 83.9216%;
+  --sidebar-primary: 330 81% 75%;
+  --sidebar-primary-foreground: 222.2222 47.3684% 11.1765%;
+  --sidebar-accent: 216.9231 19.1176% 26.6667%;
+  --sidebar-accent-foreground: 240 5.0279% 64.902%;
+  --sidebar-border: 215 13.7931% 34.1176%;
+  --sidebar-ring: 330 81% 75%;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Apple Liquid Glass Display Theme & Animations (Luminous Light Mode Glass - Customized to Warm Tomato & Cream Theme Colors)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Animated Liquid Background Blobs - Bright and Luminous with high-frequency squishy cycles - Using Tomato Red & Honey Gold */
+.liquid-glass-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, hsl(36, 60%, 98%) 0%, hsl(36, 60%, 95%) 40%, hsl(36, 40%, 92%) 100%);
+  z-index: 0;
+}
+
+/* Dynamic gel layer for a fluid gloss look */
+.liquid-glass-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.liquid-blob-1 {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(176, 33, 17, 0.16) 0%, rgba(176, 33, 17, 0.02) 70%);
+  filter: blur(70px);
+  animation: liquidMove1 18s infinite alternate ease-in-out;
+}
+
+.liquid-blob-2 {
+  position: absolute;
+  bottom: -20%;
+  right: -15%;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.18) 0%, rgba(245, 166, 35, 0.02) 70%);
+  filter: blur(90px);
+  animation: liquidMove2 22s infinite alternate ease-in-out;
+}
+
+.liquid-blob-3 {
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(176, 33, 17, 0.1) 0%, rgba(176, 33, 17, 0.01) 70%);
+  filter: blur(80px);
+  animation: liquidMove3 20s infinite alternate ease-in-out;
+}
+
+/* Bondi Blue Gel blob replaced with Warm Pizza Red to fit regular theme colors */
+.liquid-blob-aqua {
+  position: absolute;
+  top: 15%;
+  right: 25%;
+  width: 45%;
+  height: 45%;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.12) 0%, rgba(245, 166, 35, 0.01) 75%);
+  filter: blur(60px);
+  animation: liquidMoveAqua 15s infinite alternate ease-in-out;
+}
+
+@keyframes liquidMove1 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(12%, 18%) rotate(90deg) scale(1.12); }
+  100% { transform: translate(-6%, -8%) rotate(180deg) scale(0.92); }
+}
+
+@keyframes liquidMove2 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
+  50% { transform: translate(-12%, -12%) rotate(-90deg) scale(0.88); }
+  100% { transform: translate(8%, 12%) rotate(-180deg) scale(1.08); }
+}
+
+@keyframes liquidMove3 {
+  0% { transform: translate(-15%, 8%) scale(0.92); }
+  50% { transform: translate(12%, -12%) scale(1.15); }
+  100% { transform: translate(-15%, 8%) scale(0.92); }
+}
+
+@keyframes liquidMoveAqua {
+  0% { transform: translate(5%, -5%) scale(1); }
+  50% { transform: translate(-10%, 10%) scale(1.15); }
+  100% { transform: translate(5%, -5%) scale(1); }
+}
+
+/* Modern Noise Texture Helper (Applied via background-image inline SVG to suppress banding) */
+.glass-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+/* Luminous Glass Container - Ultra Refined Liquid Gloss Drop */
+.glass-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.15) 100%),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  backdrop-filter: blur(40px) saturate(220%);
+  -webkit-backdrop-filter: blur(40px) saturate(220%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.03),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.02);
+  transform: translateZ(0);
+}
+
+/* Refined Pizza Cards - Apple "Smart Glass" styling using continuous squircle radius, micro-noise, and top/bottom physical edges */
+.glass-card-liquid {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  backdrop-filter: blur(40px) saturate(250%);
+  -webkit-backdrop-filter: blur(40px) saturate(250%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45); /* Catching top rim light */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04); /* Shadowed bottom edge */
+  border-radius: 20px; /* Squircle style continuous radius */
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.02),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.01);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+/* Subtle gloss light sweep highlight for a premium spatial interface touch */
+.glass-card-liquid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  border-radius: 20px 20px 0 0;
+  z-index: 2;
+}
+
+/* Glassy hover feel - slick bounce scaling with a vibrant physical reflection boost */
+.glass-card-liquid:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.15) 100%),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  border-color: rgba(255, 255, 255, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 14px 30px rgba(176, 33, 17, 0.04),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.01);
+}
+
+/* Glass Dropdowns - Theme-colored styled options */
+.liquid-glass-dropdown {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 249, 242, 0.88) 100%);
+  backdrop-filter: blur(35px) saturate(210%);
+  -webkit-backdrop-filter: blur(35px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  box-shadow:
+    0 16px 40px rgba(176, 33, 17, 0.06),
+    0 4px 12px rgba(176, 33, 17, 0.02),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  z-index: 100;
+  transform: translateZ(0);
+}
+
+/* Highlight line inside dropdown items */
+.liquid-glass-dropdown-item {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 10px;
+  margin: 2px 6px;
+  padding: 8px 12px;
+}
+
+.liquid-glass-dropdown-item:hover {
+  background: linear-gradient(180deg, hsl(6, 75%, 50%) 0%, hsl(6, 72%, 40%) 100%);
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 4px 12px rgba(176, 33, 17, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Glass Buttons with high glow & reflection */
+.glass-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1.2px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.01),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0.5px rgba(0, 0, 0, 0.01);
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateZ(0);
+}
+
+.glass-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.15) 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  transform: scale(1.03);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.02),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* Vibrant / Colored Glass Buttons - Tomato Red as a gorgeous, premium, highly translucent Liquid Glass Gel */
+.glass-btn-primary {
+  background: linear-gradient(180deg, rgba(176, 33, 17, 0.08) 0%, rgba(176, 33, 17, 0.03) 100%);
+  backdrop-filter: blur(16px) saturate(220%);
+  -webkit-backdrop-filter: blur(16px) saturate(220%);
+  border: 1.5px solid rgba(176, 33, 17, 0.32);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  border-bottom-color: rgba(176, 33, 17, 0.45);
+  color: hsl(6, 85%, 44%) !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 3px 12px rgba(176, 33, 17, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(176, 33, 17, 0.08);
+}
+
+.glass-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(176, 33, 17, 0.14) 0%, rgba(176, 33, 17, 0.06) 100%);
+  border-color: rgba(176, 33, 17, 0.42);
+  border-top-color: rgba(255, 255, 255, 0.6);
+  border-bottom-color: rgba(176, 33, 17, 0.55);
+  color: hsl(6, 85%, 38%) !important;
+  box-shadow:
+    0 6px 18px rgba(176, 33, 17, 0.15),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(176, 33, 17, 0.12);
+}
+
+/* Honey Gold */
+.glass-btn-accent {
+  background: linear-gradient(180deg, hsl(42, 95%, 60%) 0%, hsl(42, 90%, 52%) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 4px 14px rgba(245, 166, 35, 0.2),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.glass-btn-accent:hover {
+  background: linear-gradient(180deg, hsl(42, 98%, 64%) 0%, hsl(42, 95%, 55%) 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 8px 20px rgba(245, 166, 35, 0.3),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.glass-btn-danger {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.9) 0%, rgba(225, 29, 72, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 4px 14px rgba(225, 29, 72, 0.2),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.4),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.1);
+}
+
+.glass-btn-danger:hover {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.98) 0%, rgba(225, 29, 72, 1) 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 8px 20px rgba(225, 29, 72, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass inputs with high-end sheen */
+.glass-input {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top-color: rgba(255, 255, 255, 0.4);
+  color: #0f172a;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.01);
+  transform: translateZ(0);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(176, 33, 17, 0.4);
+  border-top-color: rgba(176, 33, 17, 0.5);
+  box-shadow:
+    0 0 15px rgba(176, 33, 17, 0.1),
+    inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Liquid Glow Badge */
+.liquid-glow-badge {
+  position: relative;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Glowing text and state indications (adapted to light mode background contrast) */
+.glow-text-cyan {
+  text-shadow: 0 1px 4px rgba(6, 182, 212, 0.2);
+}
+
+.glow-text-amber {
+  text-shadow: 0 1px 4px rgba(217, 119, 6, 0.2);
+}
+
+.glow-text-rose {
+  text-shadow: 0 1px 4px rgba(225, 29, 72, 0.2);
+}
+
+.glow-text-emerald {
+  text-shadow: 0 1px 4px rgba(5, 150, 105, 0.2);
+}
+
+/* Glass Columns for Kitchen Kanban Board */
+.kanban-glass-column {
+  background: rgba(255, 255, 255, 0.12),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.012'/%3E%3C/svg%3E");
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 12px 36px rgba(0, 0, 0, 0.02);
+  transform: translateZ(0);
+}
