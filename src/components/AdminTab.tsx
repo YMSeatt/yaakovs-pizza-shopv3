@@ -16,7 +16,7 @@ import { DashboardTab } from './DashboardTab'
 import { ContentAdmin } from './ContentAdmin'
 import { PhoneOrdersTab } from './PhoneOrdersTab'
 
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || ''
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD
 
 function formatDate(dateStr: string) {
   if (!dateStr) return ''
