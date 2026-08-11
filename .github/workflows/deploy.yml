@@ -37,6 +37,10 @@ jobs:
         run: bun run lint:types
 
       - name: Build
+        env:
+          VITE_BLINK_PROJECT_ID: ${{ secrets.VITE_BLINK_PROJECT_ID }}
+          VITE_BLINK_PUBLISHABLE_KEY: ${{ secrets.VITE_BLINK_PUBLISHABLE_KEY }}
+          BLINK_SECRET_KEY: ${{ secrets.BLINK_SECRET_KEY }}
         run: bun run build
 
       - name: Upload Pages artifact
