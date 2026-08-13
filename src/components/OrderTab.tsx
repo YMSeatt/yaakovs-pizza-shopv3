@@ -4,15 +4,19 @@ import { OrderFormPhase } from './OrderFormPhase'
 import { OrderSummaryPhase } from './OrderSummaryPhase'
 import { blink } from '../lib/blink'
 import { sendOrderConfirmationEmail } from '../lib/orderEmail'
-import type { PizzaItem, SlotConfig } from '../types/pizza'
+import type { PizzaItem, SlotConfig, PizzaTypeName } from '../types/pizza'
 import { PIZZA_TYPES, EXTRA_TOPPINGS, getSlotsForDate, dbSlotsToSlotConfig } from '../types/pizza'
 import { useSlotCounts } from '../hooks/useOrders'
 import { useAllDateSlots } from '../hooks/useDateSlots'
 import type { AvailableDate } from '../hooks/useAvailableDates'
 
+import { useEffect } from 'react'
+
 interface OrderTabProps {
   availableDates: string[]
   dates: AvailableDate[]
+  preselectedPizzaType?: PizzaTypeName
+  onClearPreselected?: () => void
 }
 
 function genId() { return Math.random().toString(36).slice(2, 10) }
@@ -40,7 +44,7 @@ type Phase = 'form' | 'summary'
 
 const TIP_PRESETS = [0, 3, 5, 10]
 
-export function OrderTab({ availableDates, dates }: OrderTabProps) {
+export function OrderTab({ availableDates, dates, preselectedPizzaType, onClearPreselected }: OrderTabProps) {
   const [phase, setPhase] = useState<Phase>('form')
   const [firstName, setFirstName] = useState('')
   const [phone, setPhone] = useState('')
@@ -64,6 +68,22 @@ export function OrderTab({ availableDates, dates }: OrderTabProps) {
 
   const { counts: slotCounts, refetch: refetchCounts } = useSlotCounts(selectedDate)
   const { slotsByDateId } = useAllDateSlots()
+
+  // Pre-select pizza type from Home showcase
+  useEffect(() => {
+    if (preselectedPizzaType) {
+      setPizzas(prev => {
+        const next = [...prev]
+        if (next.length > 0) {
+          next[0] = { ...next[0], type: preselectedPizzaType }
+        } else {
+          next.push({ id: genId(), type: preselectedPizzaType, timeSlot: '', toppings: [] })
+        }
+        return next
+      })
+      onClearPreselected?.()
+    }
+  }, [preselectedPizzaType, onClearPreselected])
 
   // Build a lookup: dateStr -> dateId
   const dateStrToId = useMemo(() => {

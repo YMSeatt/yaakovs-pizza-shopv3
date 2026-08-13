@@ -67,17 +67,30 @@ export function OrderFormPhase({
   const okBorder = 'border border-input'
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-10 animate-fade-in pb-12">
+
+      {/* HEADER INFORMATION */}
+      <div className="bg-primary/5 rounded-2xl p-5 border border-primary/15 text-center">
+        <h2 className="text-lg font-black text-primary">Place Your Pizza Order</h2>
+        <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
+          Choose your date, design your artisanal pizzas, select your delivery or pickup slot, and complete payment. Simple and delicious!
+        </p>
+      </div>
+
       {/* STEP 1 — Customer Info */}
-      <section>
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">1</div>
-          <h2 className="text-base font-bold text-foreground">Your Information</h2>
+      <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-2 border-b border-border/50">
+          <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">1</div>
+          <div>
+            <h2 className="text-sm font-black text-foreground uppercase tracking-wider">Your Information</h2>
+            <p className="text-[11px] text-muted-foreground">Used for order confirmation and contact</p>
+          </div>
         </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
-              <User size={14} /> Full Name
+            <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <User size={13} className="text-primary" /> Full Name
             </label>
             <input
               type="text"
@@ -91,9 +104,10 @@ export function OrderFormPhase({
             />
             {errors.firstName && <p className="text-xs text-red-600 font-semibold mt-1">{errors.firstName}</p>}
           </div>
+
           <div>
-            <label className="block text-sm font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
-              <Phone size={14} /> Phone Number
+            <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <Phone size={13} className="text-primary" /> Phone Number
             </label>
             <input
               type="tel"
@@ -107,9 +121,10 @@ export function OrderFormPhase({
             />
             {errors.phone && <p className="text-xs text-red-600 font-semibold mt-1">{errors.phone}</p>}
           </div>
+
           <div className="sm:col-span-2">
-            <label className="block text-sm font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
-              <Mail size={14} /> Email Address
+            <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <Mail size={13} className="text-primary" /> Email Address
             </label>
             <input
               type="email"
@@ -122,46 +137,53 @@ export function OrderFormPhase({
               ].join(' ')}
             />
             {errors.email && <p className="text-xs text-red-600 font-semibold mt-1">{errors.email}</p>}
-            <p className="text-xs text-muted-foreground mt-1">Your order confirmation will be sent here.</p>
+            <p className="text-[10px] text-muted-foreground mt-1.5">We will email your confirmation and receipt here.</p>
           </div>
         </div>
       </section>
 
-      {/* STEP 2 — Date */}
-      <section>
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">2</div>
-          <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-            <CalendarDays size={16} /> Pick a Date
-          </h2>
+      {/* STEP 2 — Date selection */}
+      <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-2 border-b border-border/50">
+          <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">2</div>
+          <div>
+            <h2 className="text-sm font-black text-foreground uppercase tracking-wider">Pick a Date</h2>
+            <p className="text-[11px] text-muted-foreground">Select from our active baking dates</p>
+          </div>
         </div>
-        {errors.date && <p className="text-sm text-red-600 font-semibold mb-2">{errors.date}</p>}
+
+        {errors.date && <p className="text-xs text-red-600 font-semibold bg-red-50 p-2.5 rounded-lg border border-red-200">{errors.date}</p>}
+
         <PizzaCalendar
           availableDates={availableDates}
           selectedDate={selectedDate}
           onSelect={d => { setSelectedDate(d); setErrors(p => ({ ...p, date: '' })) }}
         />
+
         {selectedDate && (
-          <p className="text-sm text-green-700 font-medium mt-2 flex items-center gap-1">
-            ✓ Selected: {formatDate(selectedDate)}
-          </p>
+          <div className="p-3 bg-green-50 border border-green-200 rounded-xl text-green-800 text-xs font-semibold flex items-center gap-1.5">
+            <span>✓ Selected Date:</span>
+            <span className="font-extrabold">{formatDate(selectedDate)}</span>
+          </div>
         )}
       </section>
 
       {/* STEP 3 — Pizza Builder */}
-      <section>
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">3</div>
-          <h2 className="text-base font-bold text-foreground">Build Your Order</h2>
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5 pb-2 border-b border-border/10">
+          <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">3</div>
+          <div>
+            <h2 className="text-sm font-black text-foreground uppercase tracking-wider">Build Your Pizza Order</h2>
+            <p className="text-[11px] text-muted-foreground">Customize your pizzas, toppings, and select slot</p>
+          </div>
         </div>
 
-        <div className="bg-muted/50 rounded-xl p-3 mb-4 text-xs text-muted-foreground">
-          🍕 All pizzas start with our slow-simmered homemade marinara, Seattle's special three-cheese blend, and artisanal pizza seasoning.
+        <div className="bg-muted/40 rounded-xl p-4 text-xs text-muted-foreground leading-relaxed border border-border/60">
+          🍕 <span className="font-bold text-foreground">Artisan Recipe Base:</span> All our pizzas start with our hand-stretched slow-rising sourdough base, homemade slow-simmered marinara sauce, Seattle's premium three-cheese blend, and gourmet pizza herbs.
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {pizzas.map((pizza, i) => {
-            // All pizzas in an order must share the same time slot (locked by first pizza)
             const orderTimeSlot = pizzas.find(p => p.timeSlot)?.timeSlot || ''
             return (
               <PizzaRow
@@ -180,7 +202,7 @@ export function OrderFormPhase({
           })}
         </div>
 
-        {/* Add Another Pizza button — capacity limited to order's time slot */}
+        {/* Add Another Pizza button */}
         {(() => {
           const orderTimeSlot = pizzas.find(p => p.timeSlot)?.timeSlot || ''
           const canAddPizza = (() => {
@@ -189,7 +211,6 @@ export function OrderFormPhase({
             const slot = (selectedDate ? resolvedSlots : []).find(s => s.label === orderTimeSlot)
             if (!slot) return false
             const used = (selectedDate ? slotCounts : {})[orderTimeSlot] || 0
-            // Total pizzas = existing DB usage + pizzas already in this order
             const totalUsed = used + pizzas.filter(p => p.timeSlot === orderTimeSlot).length
             return totalUsed < slot.capacity
           })()
@@ -199,9 +220,9 @@ export function OrderFormPhase({
               onClick={addPizza}
               disabled={!canAddPizza}
               title={!selectedDate ? 'Select a date first' : !canAddPizza ? 'This time slot is at full capacity' : ''}
-              className="mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-primary/40 text-primary font-semibold text-sm hover:border-primary hover:bg-primary/5 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-primary/40"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl border-2 border-dashed border-primary/40 text-primary font-bold text-sm hover:border-primary hover:bg-primary/5 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >
-              <Plus size={16} />
+              <Plus size={16} className="stroke-[2.5]" />
               {!selectedDate ? 'Select a date to add pizzas' : !canAddPizza ? 'Time slot is at full capacity' : 'Add Another Pizza'}
             </button>
           )
@@ -210,14 +231,18 @@ export function OrderFormPhase({
 
       {/* STEP 4 — Delivery Address (Conditional) */}
       {hasDelivery && (
-        <section className="animate-slide-up">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">4</div>
-            <h2 className="text-base font-bold text-foreground">Delivery Details</h2>
+        <section className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4 animate-slide-up">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-border/50">
+            <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">4</div>
+            <div>
+              <h2 className="text-sm font-black text-foreground uppercase tracking-wider">Delivery Details</h2>
+              <p className="text-[11px] text-muted-foreground">Provide accurate address for delivery slots</p>
+            </div>
           </div>
+
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-foreground mb-1.5">
+              <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5">
                 Street Address
               </label>
               <input
@@ -235,7 +260,7 @@ export function OrderFormPhase({
             
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-sm font-semibold text-foreground mb-1.5">
+                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5">
                   City
                 </label>
                 <input
@@ -252,7 +277,7 @@ export function OrderFormPhase({
               </div>
               
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-1.5">
+                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5">
                   State
                 </label>
                 <input
@@ -269,7 +294,7 @@ export function OrderFormPhase({
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-1.5">
+                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5">
                   ZIP Code
                 </label>
                 <input
@@ -289,24 +314,26 @@ export function OrderFormPhase({
         </section>
       )}
 
-      {/* Add to Cart */}
-      <div className="flex flex-col items-stretch gap-2">
+      {/* Add to Cart Footer Summary */}
+      <div className="flex flex-col items-stretch gap-3 border-t border-border pt-6 mt-8">
         {(Object.values(errors).some(e => e !== '') || Object.values(pizzaErrors).some(pe => Object.keys(pe).length > 0)) && (
-          <div className="text-sm font-semibold text-red-600 bg-red-50 border-2 border-red-400 rounded-xl px-4 py-3 text-center animate-fade-in mb-1">
-            ⚠️ There is an error above that needs to be corrected.
+          <div className="text-xs font-bold text-red-600 bg-red-50 border border-red-300 rounded-xl px-4 py-3 text-center animate-fade-in">
+            ⚠️ There are incomplete fields or validation errors above. Please review and try again.
           </div>
         )}
+
         {subtotal > 0 && (
-          <div className="text-center text-lg font-bold text-foreground">
-            Total: <span className="text-primary">${subtotal}</span>
+          <div className="text-center text-lg font-black text-foreground">
+            Pizzas Subtotal: <span className="text-primary font-sans">${subtotal}</span>
           </div>
         )}
+
         <button
           onClick={onAddToCart}
-          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-base shadow-lg hover:bg-primary/90 active:scale-95 transition-all"
+          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-primary text-primary-foreground font-black text-base shadow-lg hover:bg-primary/95 active:scale-95 transition-all cursor-pointer"
         >
-          <ShoppingCart size={20} />
-          Add to Cart
+          <ShoppingCart size={18} className="stroke-[2.5]" />
+          Review and Add to Cart
         </button>
       </div>
     </div>
